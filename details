@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    background: transparent;
+    margin: 0;
+  }
+
+  #text {
+    font-family: "Times New Roman", serif;
+    font-size: 38px;
+    color: #b00000;
+    white-space: pre;
+  }
+
+  #text span {
+    display: inline-block;
+    animation: samba 0.45s step-end infinite;
+  }
+
+  @keyframes samba {
+    0%, 100% {
+      transform: translate(-1px, 2px) rotate(-7deg);
+    }
+    50% {
+      transform: translate(1px, -2px) rotate(7deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="text"></div>
+
+<script>
+  const text = "Dr⠀Details";
+
+  [...text].forEach((letter, i) => {
+    const span = document.createElement("span");
+    span.textContent = letter;
+    span.style.animationDelay = `${i % 2 * -0.225}s`;
+    document.getElementById("text").appendChild(span);
+  });
+</script>
+
+</body>
+</html>
